@@ -1,7 +1,8 @@
 export interface LoginFormValues{
-    username:string
-    password:string
+    username :string
+    password : string
 }
+
 export interface LoginProps{
-    onSubmit:(data : LoginFormValues) => void
+    onSubmit : (values : LoginFormValues) => void
 }
