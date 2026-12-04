@@ -1,6 +1,6 @@
-import {Button , Card , Heading3 , Input , Text , Label , Link} from '../atoms';
+import {Button , Card , Heading3  , Text , Link} from '../atoms';
 import type { LoginProps } from "../../types";
-
+import { InputField } from '../molecules';
 export function Login({
     username ,password , onUsernameChange , onPasswordChange , onSubmit,
 
@@ -18,9 +18,17 @@ export function Login({
                 </div>
                 <form className='w-full flex flex-col gap-4' onSubmit={onSubmit}>
                     
-                    <Input label={<Label>Username*</Label>} className='w-full' id='username' size='md' type='text' placeholder='Username' value={username} onChange={onUsernameChange}/>
-                    <Input label={<div className='flex items-center justify-between mb-4'><Label>Password*</Label><Link href='#' size='sm' underline>Forgot your password?</Link></div>} className='w-full' id='password' size='md' type='password' placeholder='Password' value={password} onChange={onPasswordChange}/>
-                    
+                    <InputField
+                        label='Username*'
+                        className='w-full'
+                        id='username'
+                        size='md'
+                        type='text'
+                        isValid={false}
+                        error="this is sample error messages"
+                        placeholder='Username' value={username} onChange={onUsernameChange}/>
+                       
+                    <InputField label='Password*' link={<Link href='#' size='sm' underline>Forgot your password?</Link>} id='password' size='md' placeholder='Password' type='password' className='flex items-center justify-between mb-4' isValid={false} error="this is sample error messages" value={password} onChange={onPasswordChange}/>
                     <Button className='w-full' size='lg' type='submit'>Log In</Button>
                 </form>
             </Card>
