@@ -28,8 +28,7 @@ export function Login({
                         error="this is sample error messages"
                         placeholder='Username' value={username} onChange={onUsernameChange}/>
                        
-                    <InputField label='Password*' link={<Link href='#' size='sm' underline>Forgot your password?</Link>} id='password' size='md' placeholder='Password' type='' className='flex items-center justify-between mb-4' value={password} onChange={onPasswordChange}/>
-                    
+                    <InputField label='Password*' link={<Link href='#' size='sm' underline>Forgot your password?</Link>} id='password' size='md' placeholder='Password' type='password' className='flex items-center justify-between mb-4' isValid={false} error="this is sample error messages" value={password} onChange={onPasswordChange}/>
                     <Button className='w-full' size='lg' type='submit'>Log In</Button>
                 </form>
             </Card>
